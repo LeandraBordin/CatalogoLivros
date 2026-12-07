@@ -52,18 +52,14 @@ public class LivroConverter {
     }
 
     public Livro updateLivro(LivroRequestDTO livroDTO, Livro entity){
-        return Livro.builder()
-                .id(entity.getId())
-                .titulo(livroDTO.getTitulo() != null ? livroDTO.getTitulo() : entity.getTitulo())
-                .isbn(livroDTO.getIsbn() != null ? livroDTO.getIsbn() : entity.getIsbn())
-                .descricao(livroDTO.getDescricao() != null ? livroDTO.getDescricao() : entity.getDescricao())
-                .editora(livroDTO.getEditora() != null ? livroDTO.getEditora() : entity.getEditora())
-                .anoPublicacao(livroDTO.getAnoPublicacao() != null ? livroDTO.getAnoPublicacao() : entity.getAnoPublicacao())
-                .categorias(entity.getCategorias())
-                .autores(entity.getAutores())
-                .quantidadeTotal(livroDTO.getQuantidadeTotal() != null ? livroDTO.getQuantidadeTotal() : entity.getQuantidadeTotal())
-                .quantidadeDisponivel(entity.getQuantidadeDisponivel())
-                .status(entity.getStatus())
-                .build();
+        if (livroDTO.getTitulo() != null) entity.setTitulo(livroDTO.getTitulo());
+        if (livroDTO.getIsbn() != null) entity.setIsbn(livroDTO.getIsbn());
+        if (livroDTO.getDescricao() != null) entity.setDescricao(livroDTO.getDescricao());
+        if (livroDTO.getEditora() != null) entity.setEditora(livroDTO.getEditora());
+        if (livroDTO.getAnoPublicacao() != null) entity.setAnoPublicacao(livroDTO.getAnoPublicacao());
+        if (livroDTO.getQuantidadeTotal() != null) {
+            entity.setQuantidadeTotal(livroDTO.getQuantidadeTotal());
+        }
+        return entity;
     }
 }
