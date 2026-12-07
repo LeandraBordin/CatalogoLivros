@@ -52,6 +52,7 @@ public class LivroConverter {
     }
 
     public Livro updateLivro(LivroRequestDTO livroDTO, Livro entity){
+<<<<<<< Updated upstream
         return Livro.builder()
                 .id(entity.getId())
                 .titulo(livroDTO.getTitulo() != null ? livroDTO.getTitulo() : entity.getTitulo())
@@ -65,5 +66,16 @@ public class LivroConverter {
                 .quantidadeDisponivel(entity.getQuantidadeDisponivel())
                 .status(entity.getStatus())
                 .build();
+=======
+        if (livroDTO.getTitulo() != null) entity.setTitulo(livroDTO.getTitulo());
+        if (livroDTO.getIsbn() != null) entity.setIsbn(livroDTO.getIsbn());
+        if (livroDTO.getDescricao() != null) entity.setDescricao(livroDTO.getDescricao());
+        if (livroDTO.getEditora() != null) entity.setEditora(livroDTO.getEditora());
+        if (livroDTO.getAnoPublicacao() != null) entity.setAnoPublicacao(livroDTO.getAnoPublicacao());
+        if (livroDTO.getQuantidadeTotal() != null) {
+            entity.setQuantidadeTotal(livroDTO.getQuantidadeTotal());
+        }
+        return entity;
+>>>>>>> Stashed changes
     }
 }

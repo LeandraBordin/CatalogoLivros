@@ -63,6 +63,7 @@ public class LivroService {
     public List<LivroResponseDTO> buscaLivrosComFiltros(String nome, String autor, String categoria){
         return livroRepository.buscaLivrosComFiltros(nome,autor,categoria).stream().map(livroConverter::paraLivroDTO).toList();
     }
+    @Transactional
     public LivroResponseDTO atualizarLivro(String isbn, LivroRequestDTO livroDTO) {
         Livro livro = livroRepository.findByIsbn(isbn)
                 .orElseThrow(() -> new EntityNotFoundException("Livro não encontrado com ISBN: " + isbn));
